@@ -3,8 +3,6 @@ import { NextResponse } from "next/server";
 import cloudinary from "../../../lib/cloudinary";
 import { requireAdmin } from "../../../lib/auth";
 
-export const runtime = "nodejs";
-
 export async function POST(request) {
   try {
     const { user, error } = await requireAdmin();
