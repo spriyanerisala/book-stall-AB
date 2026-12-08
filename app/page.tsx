@@ -142,7 +142,7 @@ export default function BooksPage() {
       }
 
       const url = editingBook
-        ? `/api/books/${editingBook._id}`
+        ? `/api/books/${editingBook.id}`
         : "/api/books";
 
       const method = editingBook ? "PUT" : "POST";
@@ -186,7 +186,7 @@ export default function BooksPage() {
 
       if (res.ok) {
         alert(data.message);
-        setBooks((prev) => prev.filter((b) => b._id !== id));
+        setBooks((prev) => prev.filter((b) => b.id !== id));
       } else {
         alert(data.message || "Failed to delete");
       }
@@ -255,7 +255,7 @@ export default function BooksPage() {
 
           {books.map((book) => (
             <BookCard
-              key={book._id}
+              key={book.id}
               book={book}
               isAdmin={isAdmin}
               onAddToCart={handleAddToCart}
